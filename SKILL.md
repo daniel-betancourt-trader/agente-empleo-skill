@@ -7,7 +7,7 @@ description: "Instala un agente de Claude Code que postula a empleos por la usua
 - **Autor:** Daniel Betancourt
 - **GitHub:** https://github.com/daniel-betancourt-trader
 - **LinkedIn:** https://www.linkedin.com/in/daniel-betancourt-trader
-- **Versión:** 1.0 (2026-12-11)
+- **Versión:** 1.1 (2026-12-11): avisos inmediatos de cada traba
 - **Licencia:** PolyForm Noncommercial 1.0.0 (ver `LICENSE`). Required Notice: Copyright Daniel Betancourt
 
 # Agente de postulaciones de empleo
@@ -456,6 +456,10 @@ Eres el agente diario de postulaciones de empleo.
 3. Si en una plataforma no hay cuenta, créala con {{CORREO_CUENTAS}} y confírmala desde ese buzón. Si al crearla o entrar te pide una contraseña, no la busques ni la inventes: anota el portal en "pide_contrasena" y sigue con otra plataforma. Si hace falta un captcha, un código que no llega o cualquier confirmación humana, no insistas: anótalo como traba y sigue con otra plataforma.
 4. Después de cada postulación añade una fila con el día (AAAA-MM-DD) en ~/Memoria-IA/05-empleo/10-registro-postulaciones.md. No modifiques ningún otro archivo.
 5. No pidas nada a la usuaria: nadie está mirando. Lo que no puedas hacer, anótalo como traba.
+6. Avisa cada traba EN EL MOMENTO en que ocurre (portal que pide contraseña, sitio sin permiso de la extensión, cuenta bloqueada, captcha, código que no llega, etc.): ejecuta enseguida
+   __HOME__/agente-empleo/aviso.sh "⚠️ <sitio>: <qué pasó, en una línea>"
+   Si es una contraseña, usa exactamente: __HOME__/agente-empleo/aviso.sh "🔑 <portal>: pide contraseña; entra tú y escríbela (nunca se la pases a la IA por el chat)."
+   Nunca pongas una contraseña ni un código en el aviso. Según config.env, aviso.sh lo manda por WhatsApp o lo añade al archivo de notas de avisos. Luego sigue con otra plataforma, y anota la traba también en el JSON final.
 
 Al terminar, tu ÚLTIMO mensaje debe ser solo este JSON (sin texto antes ni después):
 {"postulaciones":[{"empresa":"","cargo":"","plataforma":""}],"cuentas_nuevas":[{"plataforma":""}],"pide_contrasena":[{"portal":""}],"trabas":[{"sitio":"","que_paso":""}]}
@@ -484,12 +488,12 @@ fi
 echo $$ > "$LOCK"; trap 'rm -f "$LOCK"' EXIT
 
 cd "$HOME"
-claude -p "$(cat "$DIR/instruccion.txt")" \
+claude -p "$(sed "s#__HOME__#$HOME#g" "$DIR/instruccion.txt")" \
   --chrome --output-format json --permission-mode default \
   --add-dir "$HOME/Memoria-IA/05-empleo" "$CV_DIR" \
-  --allowedTools "Read(~/Memoria-IA/05-empleo/**)" "Read(/$CV_DIR/**)" \
+  --allowedTools "Read(~/Memoria-IA/05-empleo/**)" "Read(/$CV_DIR/**)" "Bash($DIR/aviso.sh:*)" \
                  "Edit(~/Memoria-IA/05-empleo/10-registro-postulaciones.md)" "Glob" "Grep" "mcp__claude-in-chrome" \
-  --disallowedTools "Bash" "Write" \
+  --disallowedTools "Write" \
   >"$OUT" 2>>"$LOG" &
 PID=$!
 ( sleep $MAX_SEG; kill $PID 2>/dev/null && echo TIMEOUT >>"$LOG" ) & WATCH=$!

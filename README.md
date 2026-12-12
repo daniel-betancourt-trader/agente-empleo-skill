@@ -1,7 +1,7 @@
 # 🤖 Agente de empleo · Skill para Claude Code
 
 [![Licencia: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-![Versión](https://img.shields.io/badge/versión-1.0-green.svg)
+![Versión](https://img.shields.io/badge/versión-1.1-green.svg)
 ![Plataforma](https://img.shields.io/badge/plataforma-macOS-lightgrey.svg)
 ![Claude Code](https://img.shields.io/badge/hecho%20con-Claude%20Code-orange.svg)
 
@@ -18,6 +18,7 @@ Una skill de **Claude Code** que instala en tu Mac un agente que **busca ofertas
 | 👤 **Crea cuentas** | Si falta una cuenta en un portal, la crea con tu correo de empleo y la confirma desde tu buzón. |
 | 🗂️ **Registra** | Anota cada postulación con su día en una tabla, y revisa que no postules dos veces a la misma oferta. |
 | ⏰ **Se programa solo** | Corre a las 8:00, 13:00 y 19:00 con un LaunchAgent de macOS. |
+| ⚡ **Avisos inmediatos** | Cada traba (contraseña pedida, sitio sin permiso, captcha, cuenta bloqueada…) te llega en el momento en que pasa, para que la resuelvas en tiempo real. |
 | 🔔 **Te avisa** | Resumen, trabas y portales que piden contraseña: por WhatsApp (con tu propia Evolution API) o en un archivo de notas `.md`. |
 | 🔒 **Respeta tus límites** | Nunca pide ni escribe contraseñas: esas las pones tú. Va a un ritmo lento para no bloquear tus cuentas. |
 
